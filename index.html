@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Youth Sport Initiative</title>
+<meta name="description" content="Free and subsidized youth soccer for kids aged 4 to 13 from low income families across Ontario.">
+<meta property="og:title" content="Atlas Youth Sport Initiative">
+<meta property="og:description" content="Free and subsidized youth soccer for kids aged 4 to 13 from low income families across Ontario.">
+<meta property="og:image" content="/goal.jpg">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE sports club energy: bold, direct, proud, like a matchday programme
+   IDEA the logo's lime slash as a speed mark across a night pitch
+   PICTURE floodlit navy pitch with chalk lines, lime slashes and a ball in motion
+   COLOUR Atlas navy, deeper night bands, lime for action
+   TYPE Montserrat 800 and 900 italic display + Inter body
+   LAYOUT dark sticky nav with caps tabs, angled bands; phone stacks */
+:root{color-scheme:dark;
+--navy:#001D47;--night:#00132e;--panel:#062857;--panel2:#0a3168;--lime:#7EC529;--limeH:#93d846;
+--ink:#ffffff;--soft:#aebbd0;--line:rgba(255,255,255,.12);
+--disp:"Montserrat","Arial Black",Arial,sans-serif;--body:"Inter",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--navy);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance}
+h1{font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(44px,7.4vw,104px);line-height:.92;letter-spacing:-.02em}
+h2{font-weight:800;font-size:clamp(32px,4.4vw,54px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}
+h3{font-weight:800;font-size:clamp(20px,1.8vw,24px);line-height:1.15;letter-spacing:-.01em}
+h2.u::after{content:"";display:block;width:64px;height:8px;margin-top:20px;background:var(--lime);transform:skewX(-35deg);transform-origin:left}
+.center h2.u::after{margin-inline:auto}
+p{margin:0;max-width:58ch}
+.lime{color:var(--lime)}
+.soft{color:var(--soft)}
+.lede{font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:var(--soft)}
+.band{padding-block:clamp(64px,9vw,120px);padding-inline:max(6vw,20px);position:relative}
+.night{background:var(--night)}
+.wrap{max-width:1200px;margin:0 auto;position:relative}
+.center{text-align:center}.center p{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:8px;font:800 14px var(--disp);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.go{background:var(--lime);color:var(--navy)}
+.btn.go:hover{background:var(--limeH)}
+.btn.out{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn.out:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn svg{width:16px;height:16px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.more{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--disp);text-transform:uppercase;letter-spacing:.05em;color:var(--lime);text-decoration:none}
+.more svg{width:16px;height:16px;transition:transform .2s}
+.more:hover svg{transform:translateX(4px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(0,19,46,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:14px max(6vw,20px);max-width:none;flex-wrap:wrap}
+.brand img{height:36px;width:auto}
+.menu{margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:2px;list-style:none}
+.menu>li{position:relative}
+.menu>li>a{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 13px;font:800 13px var(--disp);text-transform:uppercase;letter-spacing:.06em;color:#fff;text-decoration:none;position:relative}
+.menu>li>a.on{color:var(--lime)}
+.menu>li>a.on::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;background:var(--lime)}
+.menu>li>a:hover{color:var(--lime)}
+.drop{position:absolute;top:100%;left:0;list-style:none;margin:0;padding:8px;background:var(--night);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);min-width:230px;display:none}
+.menu li:hover>.drop,.menu li:focus-within>.drop{display:block}
+.drop a{display:block;padding:11px 14px;border-radius:6px;text-decoration:none;font:700 14px var(--disp);color:#fff}
+.drop a:hover{background:var(--panel);color:var(--lime)}
+.caret{width:9px;height:9px}
+.menu .btn{min-height:42px;padding:0 20px;margin-left:8px;font-size:13px}
+.subnav{display:none;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 max(6vw,20px);border-top:1px solid var(--line)}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--soft);font:700 13px var(--disp);padding:12px 14px 10px;border-bottom:2px solid transparent}
+.subnav a.on{color:#fff;border-bottom-color:var(--lime)}
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(86svh,780px);display:grid;align-items:center;background:var(--night)}
+.hero .wrap{z-index:1}
+.hero .wrap{width:100%;padding:clamp(56px,8vw,96px) max(6vw,20px)}
+.hero h1{max-width:10ch}
+.hero p.lede{margin-top:26px;max-width:40ch;color:#d4deec}
+.hero .row{margin-top:34px}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,19,46,.94) 0%,rgba(0,19,46,.78) 38%,rgba(0,19,46,.25) 75%,rgba(0,19,46,.1) 100%),linear-gradient(0deg,rgba(0,19,46,.85) 0%,rgba(0,19,46,0) 40%)}
+.photo{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:780px){.shade{background:linear-gradient(0deg,rgba(0,19,46,.96) 0%,rgba(0,19,46,.8) 45%,rgba(0,19,46,.35) 100%)}}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+/* page head */
+.phead{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,#0b3a7a 0%,#00132e 60%);padding:clamp(80px,10vw,130px) max(6vw,20px) clamp(64px,8vw,100px)}
+.phead>svg{position:absolute;inset:0;width:100%;height:100%}
+.phead.pic{padding-block:clamp(110px,14vw,190px) clamp(64px,8vw,100px)}
+.phead h1{font-size:clamp(40px,6.4vw,84px)}
+.phead p{margin-top:20px;font-size:clamp(18px,1.6vw,20px);color:#d4deec}
+.tag{display:inline-block;background:var(--lime);color:var(--navy);font:900 italic 13px var(--disp);text-transform:uppercase;letter-spacing:.06em;padding:6px 14px;transform:skewX(-12deg);margin-bottom:18px}
+.tag span{display:inline-block;transform:skewX(12deg)}
+/* grids */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(40px,6vw,96px);align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.head{margin-bottom:clamp(36px,5vw,56px)}
+.head.flex{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.card{background:var(--panel);border-radius:16px;padding:28px;border:1px solid var(--line)}
+.card p{color:var(--soft);font-size:16px;margin-top:10px}
+.card .ic{width:52px;height:52px;margin-bottom:18px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stat{background:var(--panel);border-radius:16px;padding:28px 24px;border:1px solid var(--line);position:relative;overflow:hidden}
+.stat b{display:block;font:900 italic clamp(32px,4.6vw,58px)/1 var(--disp);color:var(--lime);white-space:nowrap}
+.stat span{display:block;margin-top:10px;font:700 15px var(--disp);color:#fff}
+.stat::after{content:"";position:absolute;right:-18px;top:0;bottom:0;width:36px;background:rgba(126,197,41,.12);transform:skewX(-20deg)}
+/* programs */
+.prog{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.prog:hover{transform:translateY(-6px);border-color:var(--lime)}
+.prog .art{aspect-ratio:16/10;position:relative;background:var(--night);overflow:hidden}
+.prog .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.prog:hover .art img{transform:scale(1.05)}
+.prog .art .tag{position:absolute;left:20px;top:20px;margin:0}
+.prog .body{padding:26px;display:grid;gap:10px;flex:1;align-content:start}
+.prog .body p{color:var(--soft);font-size:16px}
+.prog .more{margin-top:8px}
+/* tiers */
+.tier{background:var(--panel);border-radius:14px;padding:24px 26px;border:1px solid var(--line)}
+.tier b{display:block;font:800 clamp(36px,3.4vw,46px)/1 var(--disp);color:#fff}
+.tier.max{border-color:var(--lime)}
+.tier.max b{color:var(--lime)}
+.tier .bar{height:4px;background:rgba(255,255,255,.12);margin:16px 0 14px;border-radius:2px;overflow:hidden}
+.tier .bar i{display:block;height:100%;background:var(--lime)}
+.tier p{font:600 16px var(--disp);color:#fff}
+.tier small{display:block;margin-top:6px;font:400 15px/1.5 var(--body);color:var(--soft)}
+/* list rows */
+.rows{display:grid;gap:12px}
+.rows div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--panel);border-radius:12px;padding:16px 22px;border:1px solid var(--line)}
+.rows b{font:900 italic 28px/1 var(--disp);color:var(--lime);white-space:nowrap}
+.rows span{font:600 16px var(--disp)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin:40px 0 0;max-width:900px}
+.facts div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.facts dt{font:700 12px var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--lime)}
+.facts dd{margin:6px 0 0;font:800 19px/1.2 var(--disp)}
+.detail{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.detail li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 22px;font:700 16px var(--disp)}
+.detail li span{color:var(--soft);font:400 15px var(--body)}
+.big{font:900 italic clamp(30px,3.8vw,48px)/1.08 var(--disp);text-transform:uppercase;max-width:20ch;letter-spacing:-.01em}
+/* people */
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.person{background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.person .av{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--night)}
+.person .av svg{position:absolute;inset:0;width:100%;height:100%}
+.person .av span{position:relative;font:900 italic 52px var(--disp)}
+.person .t{padding:16px 18px}
+.person b{display:block;font:800 16px/1.25 var(--disp)}
+.person small{display:block;margin-top:4px;color:var(--lime);font:800 12px var(--disp);text-transform:uppercase;letter-spacing:.06em}
+/* path */
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.path .card{position:relative;overflow:hidden}
+.path .n{font:900 italic 88px/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--lime);display:block;margin-bottom:10px}
+/* partner */
+.duo{display:flex;align-items:center;gap:clamp(16px,3vw,36px);margin-bottom:30px}
+.duo img{width:clamp(76px,9vw,112px);height:auto}
+.duo .x{font:900 italic clamp(28px,3vw,40px) var(--disp);color:var(--lime)}
+.duo .atlas{width:clamp(76px,9vw,112px);aspect-ratio:1;border-radius:50%;background:var(--navy);border:2px solid rgba(255,255,255,.2);display:grid;place-items:center;overflow:hidden}
+.duo .atlas img{width:100%}
+.badgecard{display:grid;place-items:center;aspect-ratio:1;width:min(100%,240px);margin-inline:auto;border-radius:50%;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.badgecard img{width:100%;height:auto;border-radius:50%}
+
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:f}
+.flow .card{text-align:left}
+.flow .card img{width:56px;height:56px;margin-bottom:18px}
+.prog .art .tag{white-space:nowrap}
+/* forms */
+.formcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,44px)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.f{display:grid;gap:8px;align-content:start}
+.full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0}
+legend{font:800 22px var(--disp);text-transform:uppercase;margin-bottom:18px;padding:0}
+.fs+.fs{border-top:1px solid var(--line);padding-top:30px;margin-top:30px}
+label,.lab{font:700 14px var(--disp)}
+input,select,textarea{font:400 16px var(--body);color:#fff;background:var(--night);border:1.5px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
+input::placeholder,textarea::placeholder{color:#6f819c}
+input:focus,select:focus,textarea:focus{border-color:var(--lime);outline:none}
+select option{background:var(--night)}
+input[type=date]{color-scheme:dark}
+textarea{min-height:100px;resize:vertical}
+.hint{font-size:14px;color:var(--soft)}
+.check{display:flex;gap:12px;align-items:flex-start;font:400 15px var(--body)}
+.check input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--lime);flex:none}
+.err{color:#ff8a7a;font-size:15px;margin:0;font-weight:500}
+.done{display:none;border-radius:12px;padding:18px 20px;background:rgba(126,197,41,.12);border:1.5px solid var(--lime)}
+.done.show{display:block}
+.note{font-size:13px;color:var(--soft);margin-bottom:26px}
+.dz{padding:16px!important;border:2px dashed rgba(255,255,255,.22);border-radius:16px;padding:28px;text-align:center;cursor:pointer;display:grid;gap:6px;justify-items:center;background:var(--night)}
+.dz.over{border-color:var(--lime)}
+.examples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.ex{display:flex;align-items:center;gap:8px;opacity:.5;font-size:13px;line-height:1.3;color:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.ex .doc{width:26px;height:34px;flex:none;border:1px solid var(--line);border-radius:4px;background:#fff;padding:5px 4px;display:grid;align-content:start;gap:3px}
+.ex .doc i{display:block;height:2px;border-radius:1px;background:#cfd7e2}
+.ex .doc i.h{height:3px;width:60%;background:#001D47}
+.ex .doc i.s{width:45%}
+.ex.best{opacity:1;color:var(--ink);font-weight:600;border:1.5px solid var(--lime);background:rgba(126,197,41,.1);grid-column:1/-1}
+.ex.best small{margin-left:auto;background:var(--lime);color:var(--navy);font:800 11px var(--disp);text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.exlabel{font-size:13px;color:var(--soft);margin:14px 0 0}
+.files{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.files li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--night);border-radius:8px;padding:8px 14px;font-size:15px}
+.files button{border:0;background:none;color:var(--lime);cursor:pointer;min-height:36px;font:700 13px var(--disp)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-top:12px}
+summary{cursor:pointer;font:700 16px var(--disp);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:12px;color:var(--soft)}
+/* cta + footer */
+.cta{background:var(--lime);color:var(--navy);overflow:hidden}
+.cta h2{max-width:18ch}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.cta .btn.go{background:var(--navy);color:#fff}
+.cta .btn.out{border-color:var(--navy);color:var(--navy)}
+.cta svg.sl{position:absolute;right:0;top:0;height:100%;width:40%;opacity:.18}
+footer{background:var(--night);color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font:800 13px var(--disp);text-transform:uppercase;letter-spacing:.06em;margin:0 0 16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--lime)}
+.fpart{display:flex;align-items:center;gap:12px;margin-top:24px;text-decoration:none}
+.fpart img{width:44px}
+.legal{border-top:1px solid var(--line);margin-top:52px;padding-top:22px;font-size:13px;color:#6f819c;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+[data-view]{display:none}
+[data-view].show{display:block}
+@media(max-width:1100px){
+header .wrap{row-gap:6px;padding-bottom:8px}
+.menu{order:3;margin:0 -13px;width:calc(100% + 26px);overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu>li{flex:none}
+.menu>li>a{white-space:nowrap}
+.menu .drop{display:none!important}
+.menu .caret{display:none}
+.subnav:not(:empty){display:flex}
+.stats,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.people{grid-template-columns:repeat(3,minmax(0,1fr))}
+footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+.split,.g2{grid-template-columns:minmax(0,1fr)}
+.g3,.path,.flow{grid-template-columns:minmax(0,1fr)}
+.people{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.examples{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ex{font-size:12px;padding:8px}
+.fgrid{grid-template-columns:minmax(0,1fr)}
+footer .cols{grid-template-columns:minmax(0,1fr)}
+.brand img{height:30px}
+}
+
+/* LIGHT THEME OVERRIDES: white and mist sections, navy reserved for photo heroes, one feature band and footer */
+:root{color-scheme:light;--ink:#001D47;--soft:#56657d;--line:#e1e7ef;--panel:#ffffff;--night:#f2f5f9;--limeT:#4a8a10;--mist:#f2f5f9}
+body{background:#fff;color:var(--ink)}
+.lime{color:var(--limeT)}
+.hero,.phead,.dark,.cta+footer,footer{color:#fff}
+.hero .lime,.phead .lime,.dark .lime{color:var(--lime)}
+.hero{background:#00132e}
+.phead{background:radial-gradient(120% 140% at 85% 0%,#0b3a7a 0%,#00132e 60%)}
+.dark{background:var(--navy)}
+.night{background:var(--mist)}
+.card,.stat,.prog,.tier,.person,.detail li,.rows div,details,.formcard{background:#fff;border-color:var(--line);box-shadow:0 1px 2px rgba(0,29,71,.04),0 8px 24px rgba(0,29,71,.06)}
+.dark .card,.dark .tier{background:#06285a;border-color:rgba(255,255,255,.12);box-shadow:none}
+.dark .tier p{color:#fff}.dark .tier small{color:#aebbd0}.dark .tier b{color:#fff}.dark .tier.max b{color:var(--lime)}
+.tier b,.tier p{color:var(--ink)}
+.stat b,.rows b,.more,.person small,.facts dt{color:var(--limeT)}
+.phead .facts dt{color:var(--lime)}
+.stat span{color:var(--ink)}
+.stat::after{background:rgba(126,197,41,.14)}
+.prog:hover{border-color:var(--lime);box-shadow:0 16px 40px rgba(0,29,71,.12)}
+.path .n{-webkit-text-stroke:1.5px var(--navy)}
+.person .av{background:var(--navy)}.person .av span{color:#fff}
+.phead .facts div{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.phead .facts dd{color:#fff}
+.btn.out{border-color:var(--ink);color:var(--ink)}
+.btn.out:hover{background:rgba(0,29,71,.05);border-color:var(--ink)}
+.hero .btn.out,.phead .btn.out,.dark .btn.out{border-color:rgba(255,255,255,.6);color:#fff}
+.hero .btn.out:hover,.phead .btn.out:hover{background:rgba(255,255,255,.08)}
+.cta .btn.out{border-color:var(--navy);color:var(--navy)}
+/* header */
+header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.menu>li>a{color:var(--ink)}
+.menu>li>a.on,.menu>li>a:hover{color:var(--limeT)}
+.menu>li>a.on::after{background:var(--lime)}
+.drop{background:#fff;border-color:var(--line);box-shadow:0 18px 40px rgba(0,29,71,.12)}
+.drop a{color:var(--ink)}.drop a:hover{background:var(--mist);color:var(--limeT)}
+.subnav{border-color:var(--line)}.subnav a{color:var(--soft)}.subnav a.on{color:var(--ink)}
+/* forms */
+input,select,textarea{background:#fff;color:var(--ink);border-color:#cfd8e3}
+input::placeholder,textarea::placeholder{color:#8a97aa}
+select option{background:#fff;color:var(--ink)}
+input[type=date]{color-scheme:light}
+.dz{background:var(--mist);border-color:#c3cedb}
+.files li{background:var(--mist)}
+.files button{color:var(--limeT)}
+.err{color:#c0362c}
+.done{background:rgba(126,197,41,.12)}
+.ex .doc{border-color:var(--line)}
+summary::after{color:var(--limeT)}
+.card[style*="border-color:var(--lime)"]{border-color:var(--lime)}
+footer{background:#00132e}
+footer .legal{border-color:rgba(255,255,255,.12)}
+.badgecard{box-shadow:0 18px 44px rgba(0,29,71,.22)}
+.pol{display:flex;flex-direction:column;gap:14px;background:var(--navy);color:#fff;border-radius:18px;padding:30px 28px;text-decoration:none;border:1px solid rgba(255,255,255,.1);transition:transform .25s,border-color .25s}
+.pol:hover{transform:translateY(-4px);border-color:var(--lime)}
+.pol svg.pi{width:52px;height:52px}
+.pol h3{color:#fff;font-size:22px}
+.pol h3::after{content:"";display:block;width:56px;height:4px;margin-top:14px;border-radius:2px;background:linear-gradient(90deg,var(--lime),#3fb6a8)}
+.pol p{color:#c3cfe2;font-size:15px;margin:0}
+.pol .dl{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:8px;font:800 13px var(--disp);text-transform:uppercase;letter-spacing:.05em;color:var(--lime)}
+.pol .dl svg{width:16px;height:16px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="ar" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="slashes" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice"><g fill="#001D47"><path d="M200 0H280L160 300H80Z"/><path d="M300 0H340L220 300H180Z"/><path d="M360 0H380L260 300H240Z"/></g></symbol>
+</defs>
+</svg>
+
+<header>
+<div class="wrap">
+<a class="brand" href="#home" aria-label="Atlas Youth Sport Initiative home"><img src="logo-navy.png" alt="Atlas Youth Sport Initiative" width="195" height="36"></a>
+<ul class="menu" id="menu">
+<li><a href="#home" data-nav="home">Home</a></li>
+<li><a href="#programs" data-nav="programs">Programs</a></li>
+<li><a href="#our-story" data-nav="our-story player-development policies">Our Story <svg class="caret" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a>
+<ul class="drop"><li><a href="#our-story">About Us</a></li><li><a href="#player-development">Player Development</a></li><li><a href="#policies">Policies</a></li></ul></li>
+<li><a href="#volunteer" data-nav="volunteer donate inquiry">Get Involved <svg class="caret" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a>
+<ul class="drop"><li><a href="#volunteer">Volunteer and Careers</a></li><li><a href="#donate">Donate</a></li><li><a href="#inquiry">General Inquiry</a></li></ul></li>
+<li><a class="btn go" href="#register" data-nav="register">Register</a></li>
+</ul>
+</div>
+<nav class="subnav" id="subnav" aria-label="Section"></nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div data-view="home">
+<section class="hero">
+<img class="bg" src="goal.jpg" alt="A young player in a number 7 jersey facing the goal" style="object-position:50% 45%"><div class="shade"></div>
+<div class="wrap">
+<h1>More ways<br><span class="lime">to play.</span></h1>
+<p class="lede">Free and subsidized soccer training, matches and leagues for kids from low income families across Ontario.</p>
+<div class="row"><a class="btn go" href="#register">Register a player</a><a class="btn out" href="#donate">Donate</a></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap split">
+<div><h2 class="u">Talent is everywhere. Access is not.</h2></div>
+<p class="lede">We remove the cost barrier, so kids from low income families get certified coaching, real matches and full kit, the same as any other player.</p>
+</div>
+<div class="wrap stats" style="margin-top:clamp(48px,6vw,80px)">
+<div class="stat"><b>4 to 13</b><span>Ages we serve</span></div>
+<div class="stat"><b>4</b><span>Levels of support</span></div>
+<div class="stat"><b>ON</b><span>Province wide</span></div>
+<div class="stat"><b>1</b><span>Team, no labels</span></div>
+</div>
+</section>
+
+<section class="band night">
+<div class="wrap">
+<div class="split">
+<div class="photo"><img src="tackle.jpg" alt="Two young players competing for the ball" loading="lazy" style="object-position:50% 60%"></div>
+<div>
+<h2 class="u">Youth soccer, ages 4 to 13</h2>
+<p class="lede" style="margin-top:22px">Weekly sessions that build skills, confidence and friendships, with real matches along the way. Free or low cost for families who qualify.</p>
+<ul class="detail" style="margin-top:28px"><li>Ages<span>4 to 13</span></li><li>Sessions<span>50 to 60 minutes, weekly</span></li><li>Where<span>Mississauga and Brampton</span></li></ul>
+<div class="row" style="margin-top:30px"><a class="btn go" href="#register">Register a player</a><a class="more" href="#programs">Program details <svg><use href="#ar"/></svg></a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<div class="head center"><h2 class="u">Support for every family</h2></div>
+<div class="g4">
+<div class="tier"><b>25%</b><div class="bar"><i style="width:25%"></i></div><p>Family pays 75%</p><small>A helping hand with the fee.</small></div>
+<div class="tier"><b>50%</b><div class="bar"><i style="width:50%"></i></div><p>Family pays 50%</p><small>Half the fee covered.</small></div>
+<div class="tier"><b>75%</b><div class="bar"><i style="width:75%"></i></div><p>Family pays 25%</p><small>Most of the fee covered.</small></div>
+<div class="tier max"><b>100%</b><div class="bar"><i style="width:100%"></i></div><p>Free</p><small>So cost is never the reason a child sits out.</small></div>
+</div>
+</div>
+</section>
+
+<section class="band night">
+<div class="wrap split">
+<div>
+<h2 class="u">Fund a player's season</h2>
+<p class="lede" style="margin-top:22px">About $350 puts one child on the field for a full season.</p>
+<p class="hint" style="margin-top:12px">AYSI is a nonprofit and not yet a registered charity, so gifts are not eligible for tax receipts yet.</p>
+<div class="row" style="margin-top:32px"><a class="btn go" href="#donate">Donate now</a><a class="btn out" href="#volunteer">Volunteer</a></div>
+</div>
+<div class="rows" id="homeImpact"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="head center"><h2 class="u">How we coach</h2><p class="lede" style="margin-top:22px">Simple principles, every session.</p></div>
+<div class="g4" id="way"></div>
+</div>
+</section>
+</div>
+
+<!-- PROGRAMS -->
+<div data-view="programs">
+<section class="phead pic"><img class="bg" src="tackle.jpg" alt="" style="object-position:50% 60%"><div class="shade"></div><div class="wrap"><span class="tag"><span>Ages 4 to 13</span></span><h1>Youth Soccer</h1><p>Skills, confidence and the joy of the game.</p>
+<div class="row" style="margin-top:32px"><a class="btn go" href="#register">Register</a></div>
+<dl class="facts"><div><dt>Ages</dt><dd>4 to 13</dd></div><div><dt>Sessions</dt><dd>50 to 60 min</dd></div><div><dt>Weekly</dt><dd>1 or 2 sessions</dd></div><div><dt>Seasons</dt><dd>Year round</dd></div><div><dt>Cost</dt><dd>Free or low cost</dd></div></dl></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2 class="u">What kids learn</h2></div><div class="g4" id="focus"></div></div></section>
+<section class="band night"><div class="wrap split" style="align-items:start"><div><h2 class="u">Details</h2><p class="lede" style="margin-top:22px">Families who qualify pay nothing, or a reduced fee with 25%, 50%, 75% or 100% support.</p>
+<div class="row" style="margin-top:30px"><a class="btn go" href="#register">Register</a></div></div>
+<div><ul class="detail"><li>Age groups<span>U4 to U8, U9 to U13</span></li><li>Format<span>Skills work and small sided games</span></li><li>Venues<span>Indoor and outdoor, Mississauga and Brampton</span></li><li>Girls<span>Girls only groups available</span></li></ul>
+<a class="more" href="#player-development" style="margin-top:26px">How players progress <svg><use href="#ar"/></svg></a></div></div></section>
+</div>
+
+<!-- REGISTER -->
+<div data-view="register">
+<section class="phead">
+<div class="wrap"><h1>Register</h1><p>About ten minutes. Always confidential.</p></div></section>
+<section class="band">
+<div class="wrap" style="max-width:900px">
+<div class="formcard">
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfLcad7g1HDU_YIfi_b6CfmTy-w9b_RXs4sxRQl689Ybg6lWw/viewform?embedded=true" width="640" height="4439" frameborder="0" marginheight="0" marginwidth="0" style="width:100%;max-width:100%;border:0">Loading…</iframe>
+</div>
+</div>
+</section>
+</div>
+
+<!-- OUR STORY -->
+<div data-view="our-story">
+<section class="phead">
+<div class="wrap"><h1>Our Story</h1><p>Built so cost is never the reason a kid sits out.</p></div></section>
+<section class="band">
+<div class="wrap split">
+<p class="big">Every season, a parent asked if their child could play for less.</p>
+<p class="lede">So we built a way. AYSI runs its own programs with its own coaches, and uses grants and donations to subsidize fees for families who need it. We start with soccer and will grow into more sports.</p>
+</div>
+</section>
+<section class="band night">
+<div class="wrap g3">
+<div class="card"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#7EC529" stroke-width="3"/><circle cx="26" cy="26" r="8" fill="#7EC529"/></svg><h3>Mission</h3><p>Give kids from low income families the same training, matches and chances as everyone else.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M4 26 C 14 10, 38 10, 48 26 C 38 42, 14 42, 4 26Z" fill="none" stroke="#7EC529" stroke-width="3"/><circle cx="26" cy="26" r="7" fill="#7EC529"/></svg><h3>Vision</h3><p>An Ontario where income never decides who gets to play.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M8 46 L26 8 L44 46" fill="none" stroke="#fff" stroke-width="4"/><path d="M18 46 L24 36 H33 L27 46Z" fill="#7EC529"/></svg><h3>Values</h3><p>Access. Dignity. Development. Community. Accountability.</p></div>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<div class="head"><h2 class="u">Leadership</h2></div>
+<div class="people" id="people"></div>
+</div>
+</section>
+</div>
+
+<!-- POLICIES -->
+<div data-view="policies">
+<section class="phead">
+<div class="wrap"><h1>Policies</h1><p>How we keep players safe, treat people fairly and protect family information.</p></div></section>
+<section class="band">
+<div class="wrap g2" style="gap:20px"><a class="pol" href="policies/aysi-player-safety-policy.pdf" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 5 L44 12 V26 C44 37 36 44 26 47 C16 44 8 37 8 26 V12 Z" fill="#7EC529"/><path d="M18 26 l6 6 11 -12" stroke="#001D47" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Player Safety Policy</h3><p>Supervision, concussion safety under Rowan's Law, first aid, weather and protection from harm.</p><span class="dl">Download PDF <svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pol" href="policies/aysi-code-of-conduct-and-complaints-policy.pdf" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 52 52" aria-hidden="true"><rect x="11" y="9" width="30" height="38" rx="4" fill="#e8c89a"/><rect x="15" y="14" width="22" height="29" rx="2" fill="#fff"/><rect x="19" y="5" width="14" height="8" rx="2" fill="#8a93a6"/><path d="M19 22h14M19 28h14M19 34h9" stroke="#9aa6ba" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Code of Conduct and Complaints Policy</h3><p>What we expect from everyone, and how to raise a concern and get a fair response.</p><span class="dl">Download PDF <svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pol" href="policies/aysi-privacy-and-media-policy.pdf" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="22" width="32" height="24" rx="5" fill="#7EC529"/><path d="M17 22v-6a9 9 0 0 1 18 0v6" stroke="#fff" stroke-width="4" fill="none"/><circle cx="26" cy="33" r="3.5" fill="#001D47"/><path d="M26 35v5" stroke="#001D47" stroke-width="3" stroke-linecap="round"/></svg><h3>Privacy and Media Policy</h3><p>How we collect, protect and delete family information, and how we use photos.</p><span class="dl">Download PDF <svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pol" href="policies/aysi-coach-and-volunteer-policy.pdf" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 52 52" aria-hidden="true"><circle cx="20" cy="30" r="13" fill="#fff"/><rect x="24" y="17" width="22" height="10" rx="3" fill="#fff"/><circle cx="20" cy="30" r="5" fill="#7EC529"/><path d="M6 12 l6 6" stroke="#7EC529" stroke-width="3" stroke-linecap="round"/></svg><h3>Coach and Volunteer Policy</h3><p>Screening, training and the standards every adult meets when working with children.</p><span class="dl">Download PDF <svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+<p class="hint wrap" style="margin-top:24px">Questions about any policy: <a href="mailto:info@atlasyouthsport.ca">info@atlasyouthsport.ca</a></p>
+</section>
+</div>
+
+<!-- PLAYER DEVELOPMENT -->
+<div data-view="player-development">
+<section class="phead">
+<div class="wrap"><h1>Player Development</h1><p>From first touch to the next level.</p></div></section>
+<section class="band"><div class="wrap path" id="path"></div></section>
+<section class="band night">
+<div class="wrap split">
+<p class="big">Aligned with Canada Soccer's Grassroots model.</p>
+<p class="lede">Players move up on ability, commitment and readiness. Never on what their family can pay. AYSI support follows the player to every stage.</p>
+</div>
+</section>
+</div>
+
+<!-- VOLUNTEER -->
+<div data-view="volunteer">
+<section class="phead pic"><img class="bg" src="balls.jpg" alt="A bag of training balls on the field" style="object-position:70% 60%"><div class="shade"></div>
+<div class="wrap"><h1>Volunteer and Careers</h1><p>Join the team behind the team.</p></div></section>
+<section class="band">
+<div class="wrap split" style="align-items:start">
+<div>
+<h2 class="u">Roles</h2>
+<ul class="detail" id="roles" style="margin-top:32px"></ul>
+<h2 class="u" style="margin-top:56px">Careers</h2>
+<p class="lede" style="margin-top:22px">We hire certified coaches for our programs in Mississauga and Brampton. Choose Coach in the form to apply.</p>
+</div>
+<div class="formcard">
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSebZMHIaXAElvc7Bv576dz4zp0ZHAZTzsXK-5XWzbOwMtam9Q/viewform?embedded=true" width="640" height="2297" frameborder="0" marginheight="0" marginwidth="0" style="width:100%;max-width:100%;border:0">Loading…</iframe>
+</div>
+</div>
+</section>
+</div>
+
+<!-- GENERAL INQUIRY -->
+<div data-view="inquiry">
+<section class="phead">
+<div class="wrap"><h1>General Inquiry</h1><p>Questions, partnerships or referrals. We reply within two business days.</p></div></section>
+<section class="band">
+<div class="wrap split" style="align-items:start">
+<div>
+<h2 class="u">Get in touch</h2>
+<ul class="detail" style="margin-top:32px">
+<li>Email<span><a href="mailto:info@atlasyouthsport.ca">info@atlasyouthsport.ca</a></span></li>
+<li>Phone<span><a href="tel:+16478522050">(647) 852 2050</a></span></li>
+<li>Serving<span>Families across Ontario</span></li>
+</ul>
+<p class="lede" style="margin-top:28px">Schools, community agencies and businesses are welcome to reach out about referrals, partnerships and sponsorship.</p>
+</div>
+<div class="formcard">
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLScMtqzrCzt26yDkQtUYsN_xIf5OpejpJtVQ_Wiio4APW4XTnQ/viewform?embedded=true" width="640" height="1511" frameborder="0" marginheight="0" marginwidth="0" style="width:100%;max-width:100%;border:0">Loading…</iframe>
+</div>
+</div>
+</section>
+</div>
+
+<!-- DONATE -->
+<div data-view="donate">
+<section class="phead">
+<div class="wrap center"><h1>Give a kid<br><span class="lime">a season.</span></h1><p>Every dollar helps put a young player on the field.</p></div></section>
+<section class="band">
+<div class="wrap center" style="max-width:900px">
+<h2 class="u">Your impact</h2>
+<div class="rows" id="impactList" style="margin-top:32px"></div>
+<p class="hint" style="margin-top:16px">Based on a typical season of about $350 with tax.</p>
+<div class="card" style="margin-top:24px;border-color:var(--lime)"><h3>About tax receipts</h3><p>AYSI is a nonprofit and plans to apply for charitable registration. Until registration is approved, we cannot issue official donation receipts for income tax. Every gift still goes straight to program fees, and you will receive a thank you letter confirming your gift.</p></div>
+<div class="formcard" style="margin-top:24px">
+<!-- GHL_EMBED: donate (connected to Google Sheets) -->
+<div class="row">
+<label class="check" style="width:100%;margin-top:4px"><input type="checkbox" id="d_rec"> <span>I understand this gift is not eligible for an official tax receipt.</span></label>
+<a class="btn go" id="donBtn" href="https://donate.stripe.com/7sY00k3D42Xf2iEdYR6oo00" target="_blank" rel="noopener noreferrer" aria-label="Donate securely with Stripe" style="margin-top:18px;width:100%">Donate securely with Stripe</a>
+</div>
+</div>
+</div>
+</section>
+<section class="band night">
+<div class="wrap">
+<div class="head center"><h2 class="u">Where it goes</h2></div>
+<div class="g4" id="uses"></div>
+</div>
+</section>
+<section class="band">
+<div class="wrap split" style="align-items:start">
+<div><h2 class="u">Why give with AYSI</h2>
+<details style="margin-top:32px"><summary>Is my gift tax deductible?</summary><p>Not yet. Only registered charities can issue official donation receipts. AYSI will apply for charitable registration, and this page will be updated once it is approved.</p></details>
+<details><summary>Can my business sponsor a location?</summary><p>Yes. Businesses can fund a full season of players at one location. Get in touch.</p></details>
+</div>
+<ul class="detail">
+<li>Season impact reports<span>Individuals</span></li>
+<li>Invitations to game days<span>Individuals</span></li>
+<li>Recognition on site and online<span>Businesses</span></li>
+<li>Impact data for CSR reporting<span>Businesses</span></li>
+<li>Team volunteer days<span>Businesses</span></li>
+</ul>
+</div>
+</section>
+</div>
+
+</main>
+
+<section class="band cta" id="footcta"><svg class="sl" aria-hidden="true"><use href="#slashes"/></svg><div class="wrap"><h2>Every kid deserves a place on the team.</h2><div class="row"><a class="btn go" href="#donate">Donate</a><a class="btn out" href="#register">Register a player</a></div></div></section>
+
+<footer class="band">
+<div class="wrap cols">
+<div><img src="logo-white.png" alt="Atlas Youth Sport Initiative" width="210" height="39" style="width:210px"><p style="margin-top:20px;max-width:32ch">Subsidized youth sport across Ontario.</p></div>
+<div><h4>Programs</h4><ul><li><a href="#programs">Youth Soccer</a></li><li><a href="#player-development">Player Development</a></li><li><a href="#policies">Policies</a></li><li><a href="#register">Register</a></li></ul></div>
+<div><h4>About</h4><ul><li><a href="#our-story">Our Story</a></li><li><a href="#player-development">Player Development</a></li><li><a href="#volunteer">Volunteer</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:info@atlasyouthsport.ca">info@atlasyouthsport.ca</a></li><li><a href="tel:+16478522050">(647) 852 2050</a></li><li><a href="#inquiry">General Inquiry</a></li><li><a href="#donate">Donate</a></li></ul></div>
+</div>
+<div class="wrap legal"><span>© 2026 Atlas Youth Sport Initiative</span><span>Nonprofit incorporation in progress.</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AR='<svg><use href="#ar"/></svg>';
+
+const ICON=j=>`<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="12" fill="#0a3168"/><path d="M14 38 L28 14 H38 L24 38Z" fill="#7EC529" opacity="${1-j*.18}"/></svg>`;
+$('#focus').innerHTML=[['Ball skills','First touch, dribbling, passing and shooting.'],['Small sided games','More touches and real decisions.'],['Confidence','Trying matters more than getting it perfect.'],['Teamwork','Sharing the ball and supporting each other.']].map((f,j)=>`<div class="card">${ICON(j)}<h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+$('#path').innerHTML=[['Discover','Ages 4 to 8','Movement, coordination and a first feel for the ball, through games kids love.'],['Develop','Ages 9 to 13','Passing, positions and small sided matches that build real game sense.'],['Next level','When ready','Players ready for competitive soccer can get help with registration fees at a club of their choice.']].map((s,i)=>`<div class="card"><span class="n">0${i+1}</span><h3>${s[0]}</h3><p style="font-weight:600;margin-top:6px">${s[1]}</p><p>${s[2]}</p></div>`).join('');
+
+const team=[['Syed Ayub Ahmed','President'],['Ahmed Pasha Syed','Chair'],['Safwan Asfi','Vice Chair'],['Sachin Kumar','Director'],['Ashil John Panicker','Director']];
+$('#people').innerHTML=team.map(([n,r],i)=>{const w=n.split(' ');return `<div class="person"><div class="av"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="${i<3?'#0a3168':'#062857'}"/><path d="M120 0H160L80 200H40Z" fill="#7EC529" opacity=".18"/><path d="M170 0H185L105 200H90Z" fill="#7EC529" opacity=".12"/></svg><span>${w[0][0]}${w[w.length-1][0]}</span></div><div class="t"><b>${n}</b><small>${r}</small></div></div>`}).join('');
+
+$('#way').innerHTML=[['Fun first','Kids who enjoy the game keep coming back, so every session is built around play.'],['Qualified coaches','Trained, screened coaches who know how to work with young players.'],['Lots of touches','Small sided games keep every child on the ball, not waiting in line.'],['Real matches','Regular games turn new skills into confidence on the field.']].map((f,j)=>`<div class="card"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="12" fill="#0a3168"/><path d="M14 38 L28 14 H38 L24 38Z" fill="#7EC529" opacity="${1-j*.18}"/></svg><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+const roles=[['Game day','Event days'],['Community outreach','Flexible'],['Fundraising and events','Monthly'],['Content and photography','Flexible']];
+$('#roles').innerHTML=roles.map(r=>`<li>${r[0]}<span>${r[1]}</span></li>`).join('');
+
+const imp=[[90,'A quarter season'],[175,'Half a season'],[350,'A full season'],[1050,'Three full seasons'],[3500,'Ten players, one location']];
+const rowsH=a=>a.map(x=>`<div><b>$${x[0].toLocaleString()}</b><span>${x[1]}</span></div>`).join('');
+$('#impactList').innerHTML=rowsH(imp);$('#homeImpact').innerHTML=rowsH(imp.slice(0,4));
+$('#uses').innerHTML=[['Subsidized spots','Covering fees for approved players, first and always.'],['Kit and gear','Jerseys, shin guards, cleats and balls.'],['Reaching families','Outreach through schools and agencies.'],['Coaches and fields','Certified coaches and field permits for every session.']].map((u,j)=>`<div class="card"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="12" fill="#0a3168"/><path d="M14 38 L28 14 H38 L24 38Z" fill="#7EC529" opacity="${1-j*.18}"/></svg><h3>${u[0]}</h3><p>${u[1]}</p></div>`).join('');
+
+const views=[...document.querySelectorAll('[data-view]')].map(v=>v.dataset.view);
+const T={policies:'Policies',inquiry:'General Inquiry',home:'Atlas Youth Sport Initiative',programs:'Youth Soccer',register:'Register','our-story':'Our Story','player-development':'Player Development',volunteer:'Volunteer and Careers',donate:'Donate'};
+const SUB={s:[['our-story','About Us'],['player-development','Player Development'],['policies','Policies']],g:[['volunteer','Volunteer and Careers'],['donate','Donate'],['inquiry','General Inquiry']]};
+const route=()=>{let h=location.hash.slice(1);if(!views.includes(h))h='home';
+document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('show',v.dataset.view===h));
+document.querySelectorAll('[data-nav]').forEach(n=>n.classList.toggle('on',n.dataset.nav.split(' ').includes(h)));
+const g=Object.values(SUB).find(x=>x.some(i=>i[0]===h));$('#subnav').innerHTML=g?g.map(i=>`<a href="#${i[0]}"${i[0]===h?' class="on"':''}>${i[1]}</a>`).join(''):'';
+$('#footcta').style.display=(h==='register'||h==='donate')?'none':'';
+document.title=h==='home'?T.home:T[h]+' | AYSI';window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
